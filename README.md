@@ -148,6 +148,7 @@ See the full test execution and coverage breakdown in [docs/TEST_REPORT.md](docs
 
 ### AI Tools Used
 - **Google Antigravity (Gemini):** Used as an interactive pair-programming assistant inside the IDE workspace throughout the entire development lifecycle.
+- **GitHub Copilot:** Used in a post-development verification session to run the test suite and builds, reproduce coverage, and correct the reported coverage figure; it did not author application code.
 
 ### How AI Was Used
 1. **Architecture & Planning:** Mapped out the SOLID layered architecture (`domain` interfaces & error classes, `repositories` with SQLite `BEGIN IMMEDIATE` transactions, `services`, `controllers`, and Express routes) and ensured every API endpoint and business rule from the specification was covered.

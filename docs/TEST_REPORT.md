@@ -5,6 +5,7 @@
 - **Test Runner:** Vitest v3.2.7 (`@vitest/coverage-v8`)
 - **Test Files:** 7 passed (7 total)
 - **Test Cases:** 30 passed (30 total)
+- **Coverage Runtime:** Node.js v26.13.0 (V8 coverage counters can vary by Node.js version)
 - **TypeScript Backend Build (`tsc`):** Passed (0 errors)
 - **Frontend Build (`tsc -b && vite build`):** Passed (0 errors, 1600 modules transformed)
 - **Live End-to-End Browser Verification:** Passed across all 9 user & admin flows with 0 console/network errors
