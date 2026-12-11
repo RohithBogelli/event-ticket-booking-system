@@ -3,6 +3,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { ForbiddenError, NotFoundError, ValidationError } from '../domain/errors.js';
 import { IBookingRepository } from '../domain/interfaces.js';
 import { BookingEntity, BookingStatus, BookingWithEvent, EventEntity } from '../domain/types.js';
+import { EventRow, mapEventRow } from './mappers.js';
 
 interface BookingRow {
   id: string;
@@ -21,19 +22,6 @@ interface BookingJoinedRow extends BookingRow {
   event_category: string;
   event_date_time: string;
   event_ticket_price: number;
-}
-
-interface EventRow {
-  id: string;
-  event_code: string;
-  name: string;
-  venue: string;
-  category: string;
-  date_time: string;
-  ticket_price: number;
-  seats_available: number;
-  created_at: string;
-  updated_at: string;
 }
 
 /**
@@ -129,7 +117,7 @@ export class BookingRepository implements IBookingRepository {
 
       const updatedEventRow = this.db
         .prepare('SELECT * FROM events WHERE id = ?')
-        .get(params.eventId) as EventRow;
+        .get(params.eventId) as unknown as EventRow;
 
       return {
         booking: {
@@ -141,7 +129,7 @@ export class BookingRepository implements IBookingRepository {
           bookedAt: params.nowIso,
           status: 'confirmed',
         },
-        event: this.mapEventRow(updatedEventRow),
+        event: mapEventRow(updatedEventRow),
       };
     });
   }
@@ -190,14 +178,14 @@ export class BookingRepository implements IBookingRepository {
 
       const updatedEventRow = this.db
         .prepare('SELECT * FROM events WHERE id = ?')
-        .get(bookingRow.event_id) as EventRow;
+        .get(bookingRow.event_id) as unknown as EventRow;
 
       return {
         booking: {
           ...this.mapRow(bookingRow),
           status: 'cancelled',
         },
-        event: this.mapEventRow(updatedEventRow),
+        event: mapEventRow(updatedEventRow),
       };
     });
   }
@@ -223,21 +211,6 @@ export class BookingRepository implements IBookingRepository {
       totalPrice: row.total_price,
       bookedAt: row.booked_at,
       status: row.status,
-    };
-  }
-
-  private mapEventRow(row: EventRow): EventEntity {
-    return {
-      id: row.id,
-      eventCode: row.event_code,
-      name: row.name,
-      venue: row.venue,
-      category: row.category,
-      dateTime: row.date_time,
-      ticketPrice: row.ticket_price,
-      seatsAvailable: row.seats_available,
-      createdAt: row.created_at,
-      updatedAt: row.updated_at,
     };
   }
 }

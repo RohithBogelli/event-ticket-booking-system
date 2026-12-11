@@ -2,19 +2,7 @@ import crypto from 'crypto';
 import { DatabaseSync, SQLInputValue } from 'node:sqlite';
 import { IEventRepository } from '../domain/interfaces.js';
 import { CreateEventInput, EventEntity, EventSearchCriteria, UpdateEventInput } from '../domain/types.js';
-
-interface EventRow {
-  id: string;
-  event_code: string;
-  name: string;
-  venue: string;
-  category: string;
-  date_time: string;
-  ticket_price: number;
-  seats_available: number;
-  created_at: string;
-  updated_at: string;
-}
+import { EventRow, mapEventRow } from './mappers.js';
 
 /**
  * SQLite-backed implementation of IEventRepository.
@@ -27,7 +15,7 @@ export class EventRepository implements IEventRepository {
       .prepare('SELECT * FROM events WHERE date_time > ? ORDER BY date_time ASC')
       .all(nowIso) as unknown as EventRow[];
 
-    return rows.map((row) => this.mapRow(row));
+    return rows.map(mapEventRow);
   }
 
   findById(id: string): EventEntity | undefined {
@@ -35,7 +23,7 @@ export class EventRepository implements IEventRepository {
       .prepare('SELECT * FROM events WHERE id = ?')
       .get(id) as EventRow | undefined;
 
-    return row ? this.mapRow(row) : undefined;
+    return row ? mapEventRow(row) : undefined;
   }
 
   findByCode(eventCode: string): EventEntity | undefined {
@@ -44,7 +32,7 @@ export class EventRepository implements IEventRepository {
       .prepare('SELECT * FROM events WHERE UPPER(event_code) = ?')
       .get(normalized) as EventRow | undefined;
 
-    return row ? this.mapRow(row) : undefined;
+    return row ? mapEventRow(row) : undefined;
   }
 
   search(criteria: EventSearchCriteria, nowIso: string): EventEntity[] {
@@ -82,7 +70,7 @@ export class EventRepository implements IEventRepository {
 
     const sql = `SELECT * FROM events WHERE ${conditions.join(' AND ')} ORDER BY date_time ASC`;
     const rows = this.db.prepare(sql).all(...params) as unknown as EventRow[];
-    return rows.map((row) => this.mapRow(row));
+    return rows.map(mapEventRow);
   }
 
   create(input: CreateEventInput): EventEntity {
@@ -176,20 +164,5 @@ export class EventRepository implements IEventRepository {
       return undefined;
     }
     return this.findById(id);
-  }
-
-  private mapRow(row: EventRow): EventEntity {
-    return {
-      id: row.id,
-      eventCode: row.event_code,
-      name: row.name,
-      venue: row.venue,
-      category: row.category,
-      dateTime: row.date_time,
-      ticketPrice: row.ticket_price,
-      seatsAvailable: row.seats_available,
-      createdAt: row.created_at,
-      updatedAt: row.updated_at,
-    };
   }
 }
