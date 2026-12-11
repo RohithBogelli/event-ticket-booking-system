@@ -109,98 +109,78 @@ export function AdminPanelPage({ onNotify }: AdminPanelPageProps) {
         </button>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-left text-sm">
-            <thead>
-              <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                <th className="px-5 py-3.5">Code</th>
-                <th className="px-5 py-3.5">Event &amp; Venue</th>
-                <th className="px-5 py-3.5">Category</th>
-                <th className="px-5 py-3.5">Date &amp; Time</th>
-                <th className="px-5 py-3.5">Price</th>
-                <th className="px-5 py-3.5">Seats</th>
-                <th className="px-5 py-3.5 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
-              {loading ? (
-                <tr>
-                  <td colSpan={7} className="px-5 py-10 text-center text-slate-500">
-                    Loading events...
-                  </td>
-                </tr>
-              ) : events.length === 0 ? (
-                <tr>
-                  <td colSpan={7} className="px-5 py-10 text-center text-slate-500">
-                    No upcoming events yet. Click &ldquo;Create Event&rdquo; to add one.
-                  </td>
-                </tr>
-              ) : (
-                events.map((event) => (
-                  <tr key={event.id} className="hover:bg-slate-50/70">
-                    <td className="px-5 py-4 font-mono text-xs font-semibold text-indigo-700">
-                      {event.eventCode}
-                    </td>
-                    <td className="px-5 py-4">
-                      <p className="font-semibold text-slate-900">{event.name}</p>
-                      <p className="text-xs text-slate-500">{event.venue}</p>
-                    </td>
-                    <td className="px-5 py-4 capitalize text-slate-700">{event.category}</td>
-                    <td className="px-5 py-4 text-xs text-slate-600">
-                      {new Date(event.dateTime).toLocaleString()}
-                    </td>
-                    <td className="px-5 py-4 font-semibold text-slate-900">
-                      ${event.ticketPrice.toFixed(2)}
-                    </td>
-                    <td className="px-5 py-4">
-                      <span
-                        className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                          event.seatsAvailable === 0
-                            ? 'bg-rose-100 text-rose-700'
-                            : 'bg-emerald-100 text-emerald-700'
-                        }`}
-                      >
-                        {event.seatsAvailable}
-                      </span>
-                    </td>
-                    <td className="px-5 py-4">
-                      <div className="flex items-center justify-end gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setAddingSeatsEvent(event)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-100"
-                          title="Add seats"
-                        >
-                          <PlusCircle className="h-3.5 w-3.5" />
-                          <span>Seats</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setEditingEvent(event)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
-                          title="Edit event"
-                        >
-                          <Edit3 className="h-3.5 w-3.5" />
-                          <span>Edit</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleDelete(event)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100"
-                          title="Delete event"
-                        >
-                          <Trash2 className="h-3.5 w-3.5" />
-                          <span>Delete</span>
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
+      <div className="space-y-3">
+        {loading ? (
+          <div className="rounded-2xl border border-slate-200 bg-white px-5 py-10 text-center text-sm text-slate-500">
+            Loading events...
+          </div>
+        ) : events.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-5 py-10 text-center text-sm text-slate-500">
+            No upcoming events yet. Click &ldquo;Create Event&rdquo; to add one.
+          </div>
+        ) : (
+          events.map((event) => (
+            <div
+              key={event.id}
+              className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-indigo-200 sm:flex-row sm:items-center sm:p-5"
+            >
+              <div className="min-w-0 flex-1 space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded-md bg-indigo-50 px-2 py-0.5 font-mono text-xs font-semibold text-indigo-700">
+                    {event.eventCode}
+                  </span>
+                  <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium capitalize text-slate-700">
+                    {event.category}
+                  </span>
+                  <span
+                    className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                      event.seatsAvailable === 0
+                        ? 'bg-rose-100 text-rose-700'
+                        : 'bg-emerald-100 text-emerald-700'
+                    }`}
+                  >
+                    {event.seatsAvailable} seats
+                  </span>
+                </div>
+                <h3 className="truncate text-base font-bold text-slate-900">{event.name}</h3>
+                <p className="text-xs text-slate-500">
+                  {event.venue} &bull; {new Date(event.dateTime).toLocaleString()} &bull;{' '}
+                  <strong className="text-slate-800">${event.ticketPrice.toFixed(2)}</strong>
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setAddingSeatsEvent(event)}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-100"
+                  title="Add seats"
+                >
+                  <PlusCircle className="h-3.5 w-3.5" />
+                  <span>Add Seats</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setEditingEvent(event)}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
+                  title="Edit event"
+                >
+                  <Edit3 className="h-3.5 w-3.5" />
+                  <span>Edit</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleDelete(event)}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-100"
+                  title="Delete event"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                  <span>Delete</span>
+                </button>
+              </div>
+            </div>
+          ))
+        )}
       </div>
 
       {creating && (
