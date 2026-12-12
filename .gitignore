@@ -11,3 +11,4 @@ coverage/
 *.bundle
 .DS_Store
 Thumbs.db
+*.tsbuildinfo

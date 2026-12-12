@@ -27,7 +27,7 @@ A full-stack **Event Ticket Booking System** built with **Test-Driven Developmen
 
 ## Tech Stack
 
-- **Backend:** Node.js (v24+), TypeScript, Express, SQLite (`node:sqlite`), `jsonwebtoken`, `bcryptjs`, `cors`, `dotenv`
+- **Backend:** Node.js (v22.5+), TypeScript, Express, SQLite (`node:sqlite`), `jsonwebtoken`, `bcryptjs`, `cors`, `dotenv`
 - **Testing:** Vitest, Supertest, `@vitest/coverage-v8`
 - **Frontend:** React 18, TypeScript, Vite, Tailwind CSS v4, `lucide-react`
 
